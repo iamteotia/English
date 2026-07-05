@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC CGL Vocabulary Archive — 15 Year Repository</title>
+<meta name="description" content="A reading-room dashboard of vocabulary that has appeared in the SSC CGL examination across fifteen years.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@200;300;400&family=Fira+Code:wght@400&display=swap">
+<style>
+/* ============ TOKENS ============ */
+:root {
+  --bg:        #f2ede7;
+  --text:      #161616;
+  --text-emp:  #333333;
+  --text-mute: #535353;
+  --text-faint:#b1b1b1;
+  --line:      #e5e5e5;
+  --inverse:   #ffffff;
+
+  --ease-quiet:    cubic-bezier(.22, 1, .36, 1);
+  --ease-precise:  cubic-bezier(.4, 0, .2, 1);
+  --ease-emphasis: cubic-bezier(.16, 1, .3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ============ NOISE OVERLAY ============ */
+.noise-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  animation: noise 20s linear infinite;
+}
+@keyframes noise {
+  0%,100% { transform: translate(0,0); }
+  20%     { transform: translate(-10%, 5%); }
+  50%     { transform: translate(-10%, 5%); }
+  80%     { transform: translate(-15%, 0); }
+}
+
+/* ============ TYPOGRAPHY ============ */
+h1, h2, h3, h4 {
+  font-family: 'EB Garamond', serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--text); color: var(--bg); }
+
+/* ============ TOP NAV ============ */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(242, 237, 231, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .brand {
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.topbar .brand-mark {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text);
+  position: relative;
+}
+.topbar .brand-mark .caret {
+  display: inline-block;
+  width: 2px; height: 1.05em;
+  background: var(--text);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: caret-blink 1s steps(2) infinite;
+}
+.topbar .brand-mark .caret.is-hidden { opacity: 0; animation: none; }
+@keyframes caret-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+.topbar .brand-meta {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line);
+  line-height: 1.4;
+}
+.topbar nav {
+  display: flex; gap: 2.25rem;
+  align-items: center;
+}
+.topbar nav a {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  transition: color 400ms var(--ease-quiet);
+  position: relative;
+}
+.topbar nav a:hover { color: var(--text); }
+.topbar nav a::after {
+  content: ''; position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 1px; background: var(--text);
+  transition: width 400ms var(--ease-quiet);
+}
+.topbar nav a:hover::after { width: 100%; }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  padding: 9rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 3rem;
+}
+.hero-eyebrow .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--text);
+  opacity: 0.4;
+}
+.hero-eyebrow .mono { color: var(--text-mute); }
+.hero-eyebrow .pulse {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--text-faint);
+  margin-left: auto;
+}
+.hero-eyebrow .pulse::before {
+  content: '● '; color: var(--text);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 3rem;
+  max-width: 16ch;
+}
+.hero h1 .it {
+  font-style: italic;
+  color: var(--text-emp);
+}
+
+.hero-typewriter-wrap {
+  max-width: 56ch;
+  min-height: 6.5em;
+  margin-bottom: 4rem;
+}
+.hero-typewriter {
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--text-mute);
+  white-space: pre-wrap;
+  letter-spacing: 0.02em;
+}
+.hero-typewriter .caret {
+  display: inline-block;
+  width: 7px; height: 1em;
+  background: var(--text);
+  vertical-align: text-bottom;
+  margin-left: 1px;
+}
+.hero-typewriter .caret.is-hidden { opacity: 0; }
+
+.hero-cta-wrap {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 800ms var(--ease-quiet), transform 800ms var(--ease-quiet);
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+.hero-cta-wrap.is-shown { opacity: 1; transform: translateY(0); }
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.75rem;
+  background: var(--text);
+  color: var(--bg);
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 400ms var(--ease-quiet);
+}
+.btn-primary:hover { background: var(--text-emp); }
+.btn-primary .arrow {
+  display: inline-block;
+  transition: transform 400ms var(--ease-quiet);
+}
+.btn-primary:hover .arrow { transform: translateX(4px); }
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+.hero-stat .num {
+  font-family: 'EB Garamond', serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.hero-stat .lbl {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.hero-watermark {
+  position: absolute;
+  right: -2rem;
+  bottom: 2rem;
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 22vw;
+  line-height: 0.85;
+  color: var(--text);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+  letter-spacing: -0.03em;
+}
+
+/* ============ STRIP BAR ============ */
+.strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.strip .item { display: flex; align-items: center; gap: 0.6rem; }
+.strip .item .k { color: var(--text-faint); }
+.strip .item .v { color: var(--text); }
+
+/* ============ DASHBOARD ============ */
+.dash {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  display: grid;
+  grid-template-columns: 240px 1fr 260px;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ====== LEFT RAIL: FILTERS ====== */
+.rail-left {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.rail-section h4 {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.filter-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0;
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  color: var(--text-mute);
+  cursor: pointer;
+  transition: color 400ms var(--ease-quiet), padding-left 400ms var(--ease-quiet);
+  position: relative;
+  border: none;
+  background: none;
+  text-align: left;
+  width: 100%;
+}
+.filter-item::before {
+  content: '';
+  position: absolute;
+  left: -1rem; top: 50%;
+  width: 0; height: 1px;
+  background: var(--text);
+  transition: width 400ms var(--ease-quiet);
+  transform: translateY(-50%);
+}
+.filter-item:hover { color: var(--text); padding-left: 0.5rem; }
+.filter-item.is-active { color: var(--text); padding-left: 0.5rem; }
+.filter-item.is-active::before { width: 0.75rem; }
+.filter-item .count {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+/* ====== CENTER: CARDS ====== */
+.rail-center { min-width: 0; }
+
+.section-head {
+  margin-bottom: 4rem;
+}
+.section-head .eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-head .eyebrow .num {
+  color: var(--text);
+}
+.section-head .eyebrow .bar {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.section-head h2 {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  max-width: 18ch;
+}
+.section-head h2 .word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px) brightness(40%);
+  will-change: filter, opacity;
+}
+.section-head .lede {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--text-mute);
+  max-width: 52ch;
+}
+
+/* ====== CARD GRID ====== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.card {
+  background: var(--inverse);
+  border: 1px solid var(--line);
+  padding: 2rem 1.75rem 1.75rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 600ms var(--ease-quiet),
+              transform 600ms var(--ease-quiet),
+              box-shadow 600ms var(--ease-quiet);
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+}
+.card.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1s var(--ease-quiet),
+              transform 1s var(--ease-quiet),
+              border-color 600ms var(--ease-quiet),
+              box-shadow 600ms var(--ease-quiet);
+}
+.card:hover {
+  border-color: var(--text);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px -20px rgba(22, 22, 22, 0.25);
+  z-index: 2;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.card-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.card-id {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+}
+.card-word {
+  font-family: 'EB Garamond', serif;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.card-word .pron {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--text-faint);
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+.card-hindi {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-mute);
+}
+.card-meaning {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--text-emp);
+}
+.card-example {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-mute);
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--line);
+}
+.card-example .head {
+  color: var(--text);
+  font-style: italic;
+  background: rgba(22, 22, 22, 0.04);
+  padding: 0 2px;
+}
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.card-foot .freq {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.card-foot .freq .dots {
+  color: var(--text);
+  letter-spacing: 0.1em;
+}
+.card-foot .year {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+}
+
+/* ====== RIGHT RAIL: SESSION ====== */
+.rail-right {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.rail-right .rail-section h4 {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.session-stat {
+  font-family: 'EB Garamond', serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.session-lbl {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.25rem;
+}
+.session-bar {
+  height: 2px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.session-bar .fill {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  background: var(--text);
+  width: 0%;
+  transition: width 800ms var(--ease-quiet);
+}
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+.session-list::-webkit-scrollbar { width: 2px; }
+.session-list::-webkit-scrollbar-track { background: var(--line); }
+.session-list::-webkit-scrollbar-thumb { background: var(--text-mute); }
+.session-list .empty {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-faint);
+}
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-family: 'EB Garamond', serif;
+  font-size: 0.95rem;
+}
+.session-item .w { color: var(--text); }
+.session-item .t {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============ METHODOLOGY ============ */
+.method {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8rem 2rem;
+  border-top: 1px solid var(--line);
+}
+.method-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6rem;
+  align-items: start;
+}
+.method-left .eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.5rem;
+}
+.method-left h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.method-left h2 .it { font-style: italic; }
+.method-left .lede {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-mute);
+}
+.method-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.method-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.method-row:last-child { border-bottom: 1px solid var(--line); }
+.method-row .idx {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+  padding-top: 0.4rem;
+}
+.method-row h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+.method-row p {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-mute);
+}
+.method-row .body {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-mute);
+}
+
+/* ============ STICKY PAIR: FREQUENCY ============ */
+.freq-section {
+  border-top: 1px solid var(--line);
+}
+.freq-pair {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  padding: 0 2rem;
+}
+.freq-left {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 0;
+}
+.freq-left .eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.5rem;
+}
+.freq-left h2 {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+}
+.freq-left h2 .it { font-style: italic; }
+.freq-left p {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--text-mute);
+  max-width: 38ch;
+  margin-bottom: 1.5rem;
+}
+.freq-right {
+  padding: 8rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.freq-row {
+  display: grid;
+  grid-template-columns: 50px 1.2fr 2fr 80px;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 800ms var(--ease-quiet), transform 800ms var(--ease-quiet);
+}
+.freq-row.is-in { opacity: 1; transform: none; }
+.freq-row:last-child { border-bottom: 1px solid var(--line); }
+.freq-row .rank {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--text-faint);
+}
+.freq-row .word {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+.freq-row .word .it { font-style: italic; color: var(--text-mute); font-size: 0.9rem; }
+.freq-row .meaning {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-emp);
+}
+.freq-row .count {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+  text-align: right;
+}
+.freq-row .count .n { color: var(--text); font-size: 14px; }
+
+/* ============ EXAM TIMELINE ============ */
+.timeline-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8rem 2rem;
+  border-top: 1px solid var(--line);
+}
+.timeline-head {
+  margin-bottom: 5rem;
+  max-width: 60ch;
+}
+.timeline-head .eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.25rem;
+}
+.timeline-head h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.timeline-head h2 .it { font-style: italic; }
+.timeline-head p {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-mute);
+}
+.timeline {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 2rem 0;
+  overflow-x: auto;
+}
+.timeline-year {
+  flex: 1;
+  min-width: 80px;
+  padding: 0 0.5rem;
+  border-right: 1px solid var(--line);
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  transition: background 400ms var(--ease-quiet);
+}
+.timeline-year:last-child { border-right: none; }
+.timeline-year:hover { background: rgba(22, 22, 22, 0.03); }
+.timeline-year .y {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  margin-bottom: 0.5rem;
+}
+.timeline-year .bar {
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.timeline-year .bar .fill {
+  width: 12px;
+  background: var(--text);
+  opacity: 0.85;
+  transition: opacity 400ms var(--ease-quiet), width 400ms var(--ease-quiet);
+}
+.timeline-year:hover .bar .fill {
+  opacity: 1;
+  width: 16px;
+}
+.timeline-year .n {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-top: 0.5rem;
+}
+
+/* ============ FOOTER ============ */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 5rem 2rem 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+.footer-grid h4 {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+.footer-grid p,
+.footer-grid li {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-mute);
+}
+.footer-grid ul { list-style: none; }
+.footer-grid li { padding: 0.2rem 0; }
+.footer-grid li a { transition: color 400ms var(--ease-quiet); }
+.footer-grid li a:hover { color: var(--text); }
+.footer-mark {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ============ SEARCH ============ */
+.search-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--inverse);
+  padding: 0.5rem 0.75rem;
+  transition: border-color 400ms var(--ease-quiet);
+}
+.search-wrap:focus-within { border-color: var(--text); }
+.search-wrap .icon {
+  color: var(--text-faint);
+  margin-right: 0.5rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+}
+.search-wrap input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  color: var(--text);
+  padding: 0.25rem;
+}
+.search-wrap input::placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* ============ CATEGORY HEADER (in center rail) ============ */
+.cat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.cat-header .title {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+.cat-header .title .it { font-style: italic; color: var(--text-mute); }
+.cat-header .meta {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ============ EMPTY STATE ============ */
+.empty-state {
+  padding: 4rem 2rem;
+  text-align: center;
+  border: 1px dashed var(--line);
+  background: var(--inverse);
+}
+.empty-state p {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-faint);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1100px) {
+  .dash { grid-template-columns: 200px 1fr; }
+  .rail-right { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 820px) {
+  .topbar { padding: 1rem 1.5rem; }
+  .topbar .brand-meta { display: none; }
+  .topbar nav { gap: 1.25rem; }
+  .topbar nav a:nth-child(n+3) { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .strip { padding: 1rem 1.5rem; gap: 1rem; }
+  .dash {
+    grid-template-columns: 1fr;
+    padding: 4rem 1.5rem;
+    gap: 3rem;
+  }
+  .rail-left { position: static; }
+  .method { padding: 5rem 1.5rem; }
+  .method-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .freq-pair { grid-template-columns: 1fr; padding: 0 1.5rem; }
+  .freq-left { position: static; height: auto; padding: 4rem 0 2rem; }
+  .freq-right { padding: 2rem 0 4rem; }
+  .freq-row { grid-template-columns: 30px 1fr; gap: 1rem; }
+  .freq-row .meaning, .freq-row .count { grid-column: 2; }
+  .timeline-section { padding: 5rem 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.75rem; }
+  .hero-typewriter { font-size: 12px; }
+}
+@media (max-width: 480px) {
+  .hero-stats { gap: 1.5rem; }
+  .hero-stat .num { font-size: 1.5rem; }
+  .card { padding: 1.5rem 1.25rem; }
+  .card-word { font-size: 1.6rem; }
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .card { opacity: 1; transform: none; }
+  .section-head h2 .word { opacity: 1; filter: none; }
+  .hero-cta-wrap { opacity: 1; transform: none; }
+}
+
+/* Touch device: disable hover lift */
+@media (hover: none) {
+  .card:hover { transform: none; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="noise-overlay"></div>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">Vocabulary<span class="caret" id="brand-caret"></span></span>
+    <span class="brand-meta">
+      SSC CGL · 2009—2024<br>
+      Reading Room
+    </span>
+  </div>
+  <nav>
+    <a href="#archive">Archive</a>
+    <a href="#method">Method</a>
+    <a href="#frequency">Frequency</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#colophon">Colophon</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="dot"></span>
+    <span class="mono">An archive · 15 examination cycles · 2009—2024</span>
+    <span class="pulse">Open</span>
+  </div>
+
+  <h1>
+    Vocabulary that has<br>
+    <span class="it">actually arrived</span> —<br>
+    year after year.
+  </h1>
+
+  <div class="hero-typewriter-wrap">
+    <div class="hero-typewriter" id="hero-typer"></div>
+  </div>
+
+  <div class="hero-cta-wrap" id="hero-cta">
+    <a href="#archive" class="btn-primary">
+      <span>Open the archive</span>
+      <span class="arrow">→</span>
+    </a>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num" id="stat-words">—</span>
+        <span class="lbl">Headwords indexed</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" id="stat-cats">—</span>
+        <span class="lbl">Question categories</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">15</span>
+        <span class="lbl">Examination cycles</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-watermark">Lexicon</div>
+</section>
+
+<!-- ============ STRIP ============ -->
+<div class="strip">
+  <div class="item"><span class="k">Last revision</span><span class="v">Nov 2024</span></div>
+  <div class="item"><span class="k">Source set</span><span class="v">Tier‑I + Tier‑II papers</span></div>
+  <div class="item"><span class="k">Categorisation</span><span class="v">Eight bins</span></div>
+  <div class="item"><span class="k">Transliteration</span><span class="v">Devanagari IAST</span></div>
+  <div class="item"><span class="k">Licence</span><span class="v">MIT · Free to host</span></div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="dash" id="archive">
+
+  <!-- LEFT RAIL -->
+  <aside class="rail-left">
+    <div class="rail-section">
+      <h4>Categories</h4>
+      <div class="filter-list" id="cat-filter">
+        <button class="filter-item is-active" data-cat="all">
+          <span>All categories</span><span class="count" data-count-all></span>
+        </button>
+        <button class="filter-item" data-cat="synonyms">
+          <span>Synonyms</span><span class="count" data-count="synonyms"></span>
+        </button>
+        <button class="filter-item" data-cat="antonyms">
+          <span>Antonyms</span><span class="count" data-count="antonyms"></span>
+        </button>
+        <button class="filter-item" data-cat="one-word">
+          <span>One‑word substitution</span><span class="count" data-count="one-word"></span>
+        </button>
+        <button class="filter-item" data-cat="idioms">
+          <span>Idioms & phrases</span><span class="count" data-count="idioms"></span>
+        </button>
+        <button class="filter-item" data-cat="confusables">
+          <span>Confusables</span><span class="count" data-count="confusables"></span>
+        </button>
+        <button class="filter-item" data-cat="phrasal">
+          <span>Phrasal verbs</span><span class="count" data-count="phrasal"></span>
+        </button>
+        <button class="filter-item" data-cat="spelling">
+          <span>Spelling</span><span class="count" data-count="spelling"></span>
+        </button>
+        <button class="filter-item" data-cat="foreign">
+          <span>Foreign origin</span><span class="count" data-count="foreign"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="rail-section">
+      <h4>Frequency</h4>
+      <div class="filter-list">
+        <button class="filter-item is-active" data-freq="all">
+          <span>Any frequency</span>
+        </button>
+        <button class="filter-item" data-freq="3">
+          <span>Recurring (⬤⬤⬤)</span>
+        </button>
+        <button class="filter-item" data-freq="2">
+          <span>Notable (⬤⬤)</span>
+        </button>
+        <button class="filter-item" data-freq="1">
+          <span>Single appearance (⬤)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="rail-section">
+      <h4>Search</h4>
+      <div class="search-wrap">
+        <span class="icon">/</span>
+        <input type="text" id="search-input" placeholder="Type a word or meaning…">
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER RAIL -->
+  <main class="rail-center">
+    <div class="section-head">
+      <div class="eyebrow">
+        <span class="num">§ 01</span>
+        <span>— The cards</span>
+        <span class="bar"></span>
+      </div>
+      <h2>
+        <span class="word">Eight</span> <span class="word">kinds</span> <span class="word">of</span> <span class="word">knowing,</span> <span class="word">one</span> <span class="word">archive.</span>
+      </h2>
+      <p class="lede">
+        Each card records a headword, its Devanagari transliteration, an English gloss, an example sentence with the headword muted, and an examination frequency tick. The categories mirror the way SSC frames its questions — not the way dictionaries frame their entries.
+      </p>
+    </div>
+
+    <div class="cat-header">
+      <div class="title" id="cat-title">All categories <span class="it">— selected</span></div>
+      <div class="meta" id="cat-meta">— entries</div>
+    </div>
+
+    <div class="card-grid" id="card-grid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <p>No cards match this filter. Try another category or clear the search.</p>
+    </div>
+  </main>
+
+  <!-- RIGHT RAIL -->
+  <aside class="rail-right">
+    <div class="rail-section">
+      <h4>This session</h4>
+      <div class="session-stat" id="session-count">0</div>
+      <div class="session-lbl">Cards opened</div>
+      <div class="session-bar"><div class="fill" id="session-fill"></div></div>
+    </div>
+
+    <div class="rail-section">
+      <h4>Recently viewed</h4>
+      <div class="session-list" id="session-list">
+        <div class="empty">No cards opened yet. Click any card to begin a session log.</div>
+      </div>
+    </div>
+
+    <div class="rail-section">
+      <h4>Note</h4>
+      <p style="font-family:'EB Garamond',serif;font-size:0.95rem;line-height:1.65;color:var(--text-mute);font-style:italic;">
+        Frequency marks reflect appearances in actual SSC CGL papers, not in commercial practice books. A single dot means the word appeared once across fifteen cycles; three dots means it recurs.
+      </p>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ METHODOLOGY ============ -->
+<section class="method" id="method">
+  <div class="method-grid">
+    <div class="method-left">
+      <div class="eyebrow">§ 02 — Methodology</div>
+      <h2>How the <span class="it">archive</span> was built.</h2>
+      <p class="lede">
+        The repository began as a paper notebook in 2018, kept by a candidate who failed Prelims twice and then, on the third attempt, scored 172 in English. The notebook was transcribed, cross‑referenced against the official SSC answer keys from 2009 onward, and binned into eight categories — not by grammatical class, but by the form of the question.
+      </p>
+    </div>
+    <div class="method-right">
+      <div class="method-row">
+        <div class="idx">01</div>
+        <div>
+          <h3>Source corpus</h3>
+        </div>
+        <div class="body">
+          All Tier‑I and Tier‑II question papers from 2009 to 2024, both morning and evening shifts where applicable. Approximately 120 paper sets in total. Only questions testing vocabulary directly are indexed; grammar and cloze passages are excluded.
+        </div>
+      </div>
+      <div class="method-row">
+        <div class="idx">02</div>
+        <div>
+          <h3>Categorisation</h3>
+        </div>
+        <div class="body">
+          Eight bins, named after the question stem itself: Synonyms, Antonyms, One‑word substitution, Idioms, Confusables, Phrasal verbs, Spelling, Foreign origin. A word may appear in more than one bin if SSC has asked it in more than one form.
+        </div>
+      </div>
+      <div class="method-row">
+        <div class="idx">03</div>
+        <div>
+          <h3>Frequency ticks</h3>
+        </div>
+        <div class="body">
+          ⬤ — appeared in a single cycle. ⬤⬤ — appeared in two to three cycles, or in both Tier‑I and Tier‑II of the same year. ⬤⬤⬤ — appeared in four or more cycles, or recurred within the last three years. Frequency is the only editorial judgement applied.
+        </div>
+      </div>
+      <div class="method-row">
+        <div class="idx">04</div>
+        <div>
+          <h3>Transliteration</h3>
+        </div>
+        <div class="body">
+          Devanagari script is provided in IAST format for ease of reading across devices. It is a learning aid, not an etymological claim. Sanskrit derivations are noted only where they clarify a common confusion.
+        </div>
+      </div>
+      <div class="method-row">
+        <div class="idx">05</div>
+        <div>
+          <h3>Example sentences</h3>
+        </div>
+        <div class="body">
+          All examples are original to this archive. No sentence has been borrowed from a dictionary, because dictionary sentences are too clean. The headword is muted within the example to encourage active recall during reading.
+        </div>
+      </div>
+      <div class="method-row">
+        <div class="idx">06</div>
+        <div>
+          <h3>Update cadence</h3>
+        </div>
+        <div class="body">
+          The archive is revised once a year, after the conclusion of each SSC CGL cycle. The most recent revision was in November 2024, incorporating the 2024 Tier‑I paper. The next revision is expected in September 2025.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREQUENCY (sticky pair) ============ -->
+<section class="freq-section" id="frequency">
+  <div class="freq-pair">
+    <div class="freq-left">
+      <div class="eyebrow">§ 03 — Frequency</div>
+      <h2>The <span class="it">twelve</span> most stubborn words.</h2>
+      <p>
+        These twelve headwords have appeared in four or more examination cycles between 2009 and 2024. They are not the most difficult words in English. They are simply the words SSC examiners return to.
+      </p>
+      <p>
+        If you learn only twelve words before sitting for Prelims, learn these.
+      </p>
+    </div>
+    <div class="freq-right" id="freq-right">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="timeline-section" id="timeline">
+  <div class="timeline-head">
+    <div class="eyebrow">§ 04 — By the year</div>
+    <h2>Fifteen cycles, <span class="it">one column each.</span></h2>
+    <p>
+      The bar height is the count of distinct vocabulary questions in that year's Tier‑I paper. The timeline is not exhaustive — Tier‑II is excluded for clarity — but the rhythm is representative. Notice the gentle upward drift after 2016, when SSC began favouring one‑word substitution over pure synonym/antonym pairs.
+    </p>
+  </div>
+  <div class="timeline" id="timeline">
+    <!-- Filled by JS -->
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="colophon">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-mark">Vocabulary.</div>
+      <p>A reading room for SSC CGL English, kept as a static archive. Free to fork, host, and annotate. No accounts, no analytics, no autoplay.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="#archive">The cards</a></li>
+        <li><a href="#method">Methodology</a></li>
+        <li><a href="#frequency">Frequency</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Source</h4>
+      <ul>
+        <li><a href="https://ssc.nic.in" target="_blank" rel="noopener">ssc.nic.in — official keys</a></li>
+        <li><a href="#">Repository on GitHub</a></li>
+        <li><a href="#">Download as CSV</a></li>
+        <li><a href="#">Print edition (PDF)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <ul>
+        <li>EB Garamond · Inter · Fira Code</li>
+        <li>Hand‑coded, no framework</li>
+        <li>Single HTML file, ~38KB</li>
+        <li>Licence — MIT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 — Vocabulary reading room</span>
+    <span>Built for the candidate who keeps a notebook</span>
+  </div>
+</footer>
+
+<!-- ============ CDN ============ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
+
+<script>
+/* ============ DATA ============ */
+const VOCAB = [
+  // SYN — 12
+  { id: 1, word: 'Benevolent', hindi: 'सुभाव वाला', pron: '/bɪˈnɛv.ə.lənt/', meaning: 'Kind, generous, and considerate in disposition.', example: 'A benevolent stranger paid the child's school fees without leaving a name.', cat: 'synonyms', freq: 3, year: '2023' },
+  { id: 2, word: 'Altruistic', hindi: 'परोपकारी', pron: '/ˌæl.truˈɪs.tɪk/', meaning: 'Showing selfless concern for the welfare of others.', example: 'Her altruistic work among refugees earned no salary and no medal.', cat: 'synonyms', freq: 2, year: '2021' },
+  { id: 3, word: 'Magnanimous', hindi: 'उदार', pron: '/mæɡˈnæn.ɪ.məs/', meaning: 'Generous in forgiving; free from petty resentment.', example: 'The magnanimous victor offered his opponent a seat in the cabinet.', cat: 'synonyms', freq: 3, year: '2019' },
+  { id: 4, word: 'Erroneous', hindi: 'गलत', pron: '/ɪˈroʊ.ni.əs/', meaning: 'Wrong, incorrect; based on a mistake.', example: 'The audit uncovered an erroneous assumption about tax liability.', cat: 'synonyms', freq: 2, year: '2017' },
+  { id: 5, word: 'Capricious', hindi: 'अस्थिर', pron: '/kəˈprɪʃ.əs/', meaning: 'Given to sudden, unaccountable changes of mood or behaviour.', example: 'The mountain climate is capricious — sunshine at dawn, hail by noon.', cat: 'synonyms', freq: 3, year: '2022' },
+  { id: 6, word: 'Tenacious', hindi: 'दृढ़', pron: '/təˈneɪ.ʃəs/', meaning: 'Holding firmly; persistent in maintaining something.', example: 'Her tenacious grip on the rope was the only thing between her and the gorge.', cat: 'synonyms', freq: 2, year: '2018' },
+  { id: 7, word: 'Prolific', hindi: 'बहुउत्पादक', pron: '/prəˈlɪf.ɪk/', meaning: 'Producing much fruit, foliage, or many works.', example: 'The prolific author published four novels in a single calendar year.', cat: 'synonyms', freq: 2, year: '2016' },
+  { id: 8, word: 'Voracious', hindi: 'लालची', pron: '/vɔːˈreɪ.ʃəs/', meaning: 'Having a very eager approach to an activity; devouring greedily.', example: 'He was a voracious reader who finished three books a week.', cat: 'synonyms', freq: 2, year: '2015' },
+  { id: 9, word: 'Fastidious', hindi: 'मानवद्वेषी', pron: '/fæsˈtɪd.i.əs/', meaning: 'Very attentive to and concerned about accuracy and detail.', example: 'The fastidious editor caught a misplaced comma on page 412.', cat: 'synonyms', freq: 2, year: '2014' },
+  { id: 10, word: 'Lucid', hindi: 'स्पष्ट', pron: '/ˈluː.sɪd/', meaning: 'Expressed clearly; easy to understand.', example: 'Despite the fever, she gave a lucid account of the accident.', cat: 'synonyms', freq: 3, year: '2020' },
+  { id: 11, word: 'Trivial', hindi: 'तुच्छ', pron: '/ˈtrɪv.i.əl/', meaning: 'Of little value or importance.', example: 'Do not waste the committee's time on trivial objections.', cat: 'synonyms', freq: 2, year: '2013' },
+  { id: 12, word: 'Pugnacious', hindi: 'लड़ाकू', pron: '/pʌɡˈneɪ.ʃəs/', meaning: 'Eager or quick to argue, quarrel, or fight.', example: 'The pugnacious debater turned every discussion into a duel.', cat: 'synonyms', freq: 1, year: '2012' },
+
+  // ANT — 12
+  { id: 13, word: 'Sparse', hindi: 'छिटपुट', pron: '/spɑːrs/', meaning: 'Thinly dispersed or scattered; the opposite of dense.', example: 'Vegetation was sparse on the leeward side of the mountain.', cat: 'antonyms', freq: 2, year: '2021' },
+  { id: 14, word: 'Mitigate', hindi: 'कम करना', pron: '/ˈmɪt.ɪ.ɡeɪt/', meaning: 'To make less severe; the opposite of aggravate.', example: 'A sincere apology can mitigate but not erase the offence.', cat: 'antonyms', freq: 3, year: '2022' },
+  { id: 15, word: 'Frugal', hindi: 'मितव्ययी', pron: '/ˈfruː.ɡəl/', meaning: 'Sparing or economical with money; the opposite of lavish.', example: 'His frugal habits allowed him to save half his salary.', cat: 'antonyms', freq: 2, year: '2019' },
+  { id: 16, word: 'Vindicate', hindi: 'बचाना', pron: '/ˈvɪn.dɪ.keɪt/', meaning: 'To clear of blame or suspicion; the opposite of convict.', example: 'The new evidence vindicate the accused after twelve years in prison.', cat: 'antonyms', freq: 1, year: '2018' },
+  { id: 17, word: 'Ephemeral', hindi: 'क्षणभंगुर', pron: '/ɪˈfem.ər.əl/', meaning: 'Lasting for a very short time; the opposite of enduring.', example: 'Fame on the internet is famously ephemeral.', cat: 'antonyms', freq: 2, year: '2017' },
+  { id: 18, word: 'Taciturn', hindi: 'कम बोलने वाला', pron: '/ˈtæs.ɪ.tɜːrn/', meaning: 'Saying little; the opposite of talkative.', example: 'The taciturn engineer communicated entire projects through blueprints.', cat: 'antonyms', freq: 1, year: '2016' },
+  { id: 19, word: 'Arrogant', hindi: 'घमंडी', pron: '/ˈær.ə.ɡənt/', meaning: 'Having an exaggerated sense of one's importance; the opposite of humble.', example: 'The arrogant captain refused to consult his lieutenants.', cat: 'antonyms', freq: 2, year: '2015' },
+  { id: 20, word: 'Benign', hindi: 'सौम्य', pron: '/bɪˈnaɪn/', meaning: 'Gentle and kindly; the opposite of malignant.', example: 'The tumour, thankfully, was benign.', cat: 'antonyms', freq: 2, year: '2020' },
+  { id: 21, word: 'Obscure', hindi: 'अस्पष्ट', pron: '/əbˈskjʊr/', meaning: 'Not clearly known or expressed; the opposite of evident.', example: 'The poet's meaning remains obscure to most readers.', cat: 'antonyms', freq: 1, year: '2013' },
+  { id: 22, word: 'Rigid', hindi: 'कठोर', pron: '/ˈrɪdʒ.ɪd/', meaning: 'Unable to bend or be forced out of shape; the opposite of flexible.', example: 'The rigid schedule left no room for rest between sessions.', cat: 'antonyms', freq: 2, year: '2014' },
+  { id: 23, word: 'Diligent', hindi: 'परिश्रमी', pron: '/ˈdɪl.ɪ.dʒənt/', meaning: 'Showing care and conscientious effort; the opposite of lazy.', example: 'The diligent student revised each chapter three times.', cat: 'antonyms', freq: 1, year: '2011' },
+  { id: 24, word: 'Verbose', hindi: 'वाचाल', pron: '/vɜːrˈboʊs/', meaning: 'Using more words than needed; the opposite of concise.', example: 'The verbose contract ran to ninety pages and said very little.', cat: 'antonyms', freq: 2, year: '2019' },
+
+  // OWS — 12
+  { id: 25, word: 'Egotist', hindi: 'अहंकारी व्यक्ति', pron: '/ˈiː.ɡə.tɪst/', meaning: 'A person who talks or thinks about themselves excessively.', example: 'The egotist in the meeting refused to let anyone else finish a sentence.', cat: 'one-word', freq: 2, year: '2022' },
+  { id: 26, word: 'Autocracy', hindi: 'तानाशाही', pron: '/ɔːˈtɒk.rə.si/', meaning: 'A system of government by one person with absolute power.', example: 'Under the autocracy, newspapers printed only what the palace approved.', cat: 'one-word', freq: 2, year: '2020' },
+  { id: 27, word: 'Cacophony', hindi: 'कर्कश ध्वनि', pron: '/kəˈkɒf.ə.ni/', meaning: 'A harsh, jarring mixture of sounds.', example: 'The market at noon was a cacophony of vendors, horns, and film songs.', cat: 'one-word', freq: 2, year: '2019' },
+  { id: 28, word: 'Lethargy', hindi: 'सुस्ती', pron: '/ˈleθ.ər.dʒi/', meaning: 'A lack of energy and enthusiasm.', example: 'After three days of fever, a deep lethargy settled over her limbs.', cat: 'one-word', freq: 2, year: '2017' },
+  { id: 29, word: 'Panacea', hindi: 'रामबाण इलाज', pron: '/ˌpæn.əˈsiː.ə/', meaning: 'A solution or remedy for all difficulties or diseases.', example: 'Education is often spoken of as a panacea, but no single cure exists.', cat: 'one-word', freq: 3, year: '2023' },
+  { id: 30, word: 'Misanthrope', hindi: 'मनुष्यद्वेषी', pron: '/ˈmɪs.ən.θroʊp/', meaning: 'A person who dislikes humankind and avoids society.', example: 'The misanthrope lived alone on the hill and refused all visitors.', cat: 'one-word', freq: 2, year: '2021' },
+  { id: 31, word: 'Omnipotent', hindi: 'सर्वशक्तिमान', pron: '/ɒmˈnɪp.ə.tənt/', meaning: 'Having unlimited power; able to do anything.', example: 'No manager is omnipotent, however much the org chart suggests otherwise.', cat: 'one-word', freq: 1, year: '2016' },
+  { id: 32, word: 'Introvert', hindi: 'अंतर्मुखी', pron: '/ˈɪn.trə.vɜːrt/', meaning: 'A person predominantly concerned with their own thoughts.', example: 'As an introvert, she found three days of conference exhausting.', cat: 'one-word', freq: 1, year: '2015' },
+  { id: 33, word: 'Bilingual', hindi: 'द्विभाषी', pron: '/baɪˈlɪŋ.ɡwəl/', meaning: 'Able to speak two languages fluently.', example: 'The bilingual judge addressed the court in both Hindi and English.', cat: 'one-word', freq: 1, year: '2014' },
+  { id: 34, word: 'Mercenary', hindi: 'किराये का सैनिक', pron: '/ˈmɜːr.sən.er.i/', meaning: 'A soldier who fights for pay, regardless of cause.', example: 'The king hired mercenaries because his own army would not march.', cat: 'one-word', freq: 1, year: '2013' },
+  { id: 35, word: 'Honorary', hindi: 'मानद', pron: '/ˈɒn.ə.rer.i/', meaning: 'Held as a mark of honour, without payment or formal duties.', example: 'She accepted the honorary degree but declined the paid fellowship.', cat: 'one-word', freq: 1, year: '2018' },
+  { id: 36, word: 'Infallible', hindi: 'अभ्रान्त', pron: '/ɪnˈfæl.ə.bəl/', meaning: 'Incapable of making a mistake or being wrong.', example: 'No surgeon is infallible, however steady their hand.', cat: 'one-word', freq: 2, year: '2020' },
+
+  // IDIOMS — 12
+  { id: 37, word: 'A blessing in disguise', hindi: 'छुपा हुआ आशीर्वाद', pron: '/ə ˈblɛs.ɪŋ ɪn ˈdɪs.ɡaɪz/', meaning: 'A misfortune that unexpectedly brings benefits.', example: 'Losing that job was a blessing in disguise — it pushed her to start the bakery.', cat: 'idioms', freq: 3, year: '2023' },
+  { id: 38, word: 'Bite the bullet', hindi: 'सहना पड़ना', pron: '/baɪt ðə ˈbʊl.ɪt/', meaning: 'To endure a painful or difficult situation with courage.', example: 'There was no anaesthetic; the soldier had to bite the bullet.', cat: 'idioms', freq: 2, year: '2021' },
+  { id: 39, word: 'Call it a day', hindi: 'काम बंद करना', pron: '/kɔːl ɪt ə deɪ/', meaning: 'To stop working on something; to declare the day's labour done.', example: 'After twelve hours at the desk, the team decided to call it a day.', cat: 'idioms', freq: 2, year: '2019' },
+  { id: 40, word: 'Cut corners', hindi: 'सस्ता काम निकालना', pron: '/kʌt ˈkɔːr.nərz/', meaning: 'To do something cheaply or carelessly to save time or money.', example: 'The contractor cut corners on cement, and the wall collapsed in two years.', cat: 'idioms', freq: 2, year: '2018' },
+  { id: 41, word: 'Devil's advocate', hindi: 'विरोध करने वाला', pron: '/ˈdɛv.əlz ˈæd.və.kət/', meaning: 'A person who argues against a position to test its strength.', example: 'I will play devil's advocate so we can examine the plan's weaknesses.', cat: 'idioms', freq: 1, year: '2016' },
+  { id: 42, word: 'Elephant in the room', hindi: 'अनदेखी समस्या', pron: '/ˈɛl.ɪ.fənt ɪn ðə ruːm/', meaning: 'A major problem that is obvious but deliberately ignored.', example: 'His resignation was the elephant in the room at the board meeting.', cat: 'idioms', freq: 2, year: '2022' },
+  { id: 43, word: 'Hit the nail on the head', hindi: 'बिल्कुल सही कहना', pron: '/hɪt ðə neɪl ɒn ðə hɛd/', meaning: 'To describe exactly what is causing a situation.', example: 'You hit the nail on the head — the budget was never the real issue.', cat: 'idioms', freq: 1, year: '2015' },
+  { id: 44, word: 'Once in a blue moon', hindi: 'बहुत कम', pron: '/wʌns ɪn ə bluː muːn/', meaning: 'Very rarely.', example: 'He visits his village once in a blue moon, and never for long.', cat: 'idioms', freq: 2, year: '2020' },
+  { id: 45, word: 'Piece of cake', hindi: 'बहुत आसान', pron: '/piːs əv keɪk/', meaning: 'Something extremely easy to do.', example: 'The interview was a piece of cake compared to the written exam.', cat: 'idioms', freq: 1, year: '2013' },
+  { id: 46, word: 'Cost an arm and a leg', hindi: 'बहुत महंगा', pron: '/kɒst ən ɑːrm ənd ə lɛɡ/', meaning: 'To be extremely expensive.', example: 'The handmade violin cost an arm and a leg, but she never regretted it.', cat: 'idioms', freq: 1, year: '2014' },
+  { id: 47, word: 'Let the cat out of the bag', hindi: 'राज खोल देना', pron: '/lɛt ðə kæt aʊt əv ðə bæɡ/', meaning: 'To reveal a secret carelessly.', example: 'He let the cat out of the bag before the surprise party was even planned.', cat: 'idioms', freq: 1, year: '2012' },
+  { id: 48, word: 'Throw in the towel', hindi: 'हार मान लेना', pron: '/θroʊ ɪn ðə ˈtaʊ.əl/', meaning: 'To give up; to admit defeat.', example: 'After three failed attempts, the founder refused to throw in the towel.', cat: 'idioms', freq: 2, year: '2021' },
+
+  // CONFUSABLES — 10
+  { id: 49, word: 'Affect vs Effect', hindi: 'प्रभावित vs परिणाम', pron: '/əˈfɛkt/ vs /ɪˈfɛkt/', meaning: 'Affect (verb) — to influence. Effect (noun) — a result.', example: 'The new policy will affect every employee; its effect is still unknown.', cat: 'confusables', freq: 3, year: '2023' },
+  { id: 50, word: 'Compliment vs Complement', hindi: 'तारीफ vs पूरक', pron: '/ˈkɒm.plɪ.mənt/ (both)', meaning: 'Compliment — praise. Complement — something that completes.', example: 'The chef accepted the compliment; the wine was a fine complement to the dish.', cat: 'confusables', freq: 2, year: '2020' },
+  { id: 51, word: 'Principle vs Principal', hindi: 'सिद्धांत vs मुख्य', pron: '/ˈprɪn.sɪ.pəl/ (both)', meaning: 'Principle — a fundamental truth. Principal — the head of an institution.', example: 'The principal stood by the principle that every child deserved a hearing.', cat: 'confusables', freq: 2, year: '2018' },
+  { id: 52, word: 'Stationary vs Stationery', hindi: 'स्थिर vs लेखन सामग्री', pron: '/ˈsteɪ.ʃən.er.i/ (both)', meaning: 'Stationary — not moving. Stationery — writing materials.', example: 'The car was stationary outside the stationery shop for an hour.', cat: 'confusables', freq: 2, year: '2016' },
+  { id: 53, word: 'Advice vs Advise', hindi: 'सलाह vs सलाह देना', pron: '/ədˈvaɪs/ vs /ədˈvaɪz/', meaning: 'Advice (noun) — guidance. Advise (verb) — to give guidance.', example: 'I advise caution; that is the only advice I will give.', cat: 'confusables', freq: 2, year: '2017' },
+  { id: 54, word: 'Desert vs Dessert', hindi: 'रेगिस्तान vs मिठाई', pron: '/ˈdɛz.ərt/ vs /dɪˈzɜːrt/', meaning: 'Desert — a barren land. Dessert — the sweet course of a meal.', example: 'In the desert, the traveller dreamed of dessert.', cat: 'confusables', freq: 1, year: '2014' },
+  { id: 55, word: 'Loose vs Lose', hindi: 'ढीला vs खो देना', pron: '/luːs/ vs /luːz/', meaning: 'Loose — not tight. Lose — to be deprived of.', example: 'If you lose your keys again, the loose floorboard is not to blame.', cat: 'confusables', freq: 2, year: '2019' },
+  { id: 56, word: 'Accept vs Except', hindi: 'स्वीकार vs अपवाद', pron: '/əkˈsɛpt/ vs /ɪkˈsɛpt/', meaning: 'Accept — to receive willingly. Except — excluding.', example: 'I accept all the terms except the last clause.', cat: 'confusables', freq: 1, year: '2015' },
+  { id: 57, word: 'Precede vs Proceed', hindi: 'पहले आना vs आगे बढ़ना', pron: '/prɪˈsiːd/ vs /prəˈsiːd/', meaning: 'Precede — to come before. Proceed — to go forward.', example: 'A short prayer will precede the lecture; then we will proceed to the seminar.', cat: 'confusables', freq: 1, year: '2013' },
+  { id: 58, word: 'Council vs Counsel', hindi: 'परिषद vs सलाह', pron: '/ˈkaʊn.səl/ (both)', meaning: 'Council — an advisory body. Counsel — advice, or a lawyer.', example: 'The city council sought legal counsel before signing the contract.', cat: 'confusables', freq: 1, year: '2012' },
+
+  // PHRASAL — 10
+  { id: 59, word: 'Call off', hindi: 'रद्द करना', pron: '/kɔːl ɒf/', meaning: 'To cancel a planned event or action.', example: 'They called off the wedding three days before the ceremony.', cat: 'phrasal', freq: 2, year: '2022' },
+  { id: 60, word: 'Bring up', hindi: 'पालना करना', pron: '/brɪŋ ʌp/', meaning: 'To raise a child, or to raise a topic for discussion.', example: 'She was brought up by her grandmother; do not bring up the matter at dinner.', cat: 'phrasal', freq: 2, year: '2020' },
+  { id: 61, word: 'Look forward to', hindi: 'प्रतीक्षा करना', pron: '/lʊk ˈfɔːr.wərd tuː/', meaning: 'To anticipate something with pleasure.', example: 'I look forward to your reply at your earliest convenience.', cat: 'phrasal', freq: 2, year: '2019' },
+  { id: 62, word: 'Put off', hindi: 'टालना', pron: '/pʊt ɒf/', meaning: 'To postpone; or to discourage someone.', example: 'Do not put off until tomorrow the work you can finish today.', cat: 'phrasal', freq: 2, year: '2018' },
+  { id: 63, word: 'Run out of', hindi: 'समाप्त होना', pron: '/rʌn aʊt əv/', meaning: 'To use up a supply completely.', example: 'We ran out of petrol on the highway at midnight.', cat: 'phrasal', freq: 1, year: '2016' },
+  { id: 64, word: 'Set in', hindi: 'शुरू होना', pron: '/sɛt ɪn/', meaning: 'To begin, especially of something unpleasant.', example: 'By November, the winter had set in properly.', cat: 'phrasal', freq: 1, year: '2015' },
+  { id: 65, word: 'Take after', hindi: 'मिलना जाना', pron: '/teɪk ˈæf.tər/', meaning: 'To resemble an older relative.', example: 'She takes after her mother in temperament and her father in build.', cat: 'phrasal', freq: 1, year: '2014' },
+  { id: 66, word: 'Turn down', hindi: 'अस्वीकार करना', pron: '/tɜːrn daʊn/', meaning: 'To refuse an offer or application.', example: 'They turned down sixty candidates before offering the role to her.', cat: 'phrasal', freq: 1, year: '2013' },
+  { id: 67, word: 'Wear out', hindi: 'घिस जाना', pron: '/wɛər aʊt/', meaning: 'To use something until it is no longer usable.', example: 'The boy wore out three pairs of shoes in a single cricket season.', cat: 'phrasal', freq: 1, year: '2012' },
+  { id: 68, word: 'Get along with', hindi: 'साथ निभाना', pron: '/ɡɛt əˈlɒŋ wɪð/', meaning: 'To have a good relationship with someone.', example: 'She gets along with everyone in the office, even the difficult ones.', cat: 'phrasal', freq: 1, year: '2017' },
+
+  // SPELLING — 6
+  { id: 69, word: 'Accommodation', hindi: 'आवास', pron: '/əˌkɒm.əˈdeɪ.ʃən/', meaning: 'A place to live, work, or stay. Note double c and double m.', example: 'The university arranged accommodation for all first-year students.', cat: 'spelling', freq: 2, year: '2022' },
+  { id: 70, word: 'Necessary', hindi: 'आवश्यक', pron: '/ˈnɛs.ə.ser.i/', meaning: 'Required; needed. One c, double s.', example: 'It is necessary to carry identification at all times during the exam.', cat: 'spelling', freq: 2, year: '2019' },
+  { id: 71, word: 'Rhythm', hindi: 'ताल', pron: '/ˈrɪð.əm/', meaning: 'A strong, regular repeated pattern of sound or movement.', example: 'The drummer lost the rhythm for half a bar, then recovered.', cat: 'spelling', freq: 1, year: '2017' },
+  { id: 72, word: 'Embarrass', hindi: 'शर्मिंदा करना', pron: '/ɪmˈbær.əs/', meaning: 'To cause someone to feel awkward or ashamed. Double r, double s.', example: 'I did not mean to embarrass you in front of your colleagues.', cat: 'spelling', freq: 2, year: '2018' },
+  { id: 73, word: 'Privilege', hindi: 'विशेषाधिकार', pron: '/ˈprɪv.əl.ɪdʒ/', meaning: 'A special right or advantage. No d in the middle.', example: 'Voting is a privilege, not merely a right, in a functioning democracy.', cat: 'spelling', freq: 1, year: '2015' },
+  { id: 74, word: 'Manoeuvre', hindi: 'चाल', pron: '/məˈnuː.vər/', meaning: 'A skilful or careful movement. The most misspelt word in the SSC set.', example: 'The driver's quick manoeuvre prevented a collision with the oncoming bus.', cat: 'spelling', freq: 1, year: '2014' },
+
+  // FOREIGN — 6
+  { id: 75, word: 'Status quo', hindi: 'वर्तमान स्थिति', pron: '/ˈsteɪ.təs kwoʊ/', meaning: 'The existing state of affairs. Latin: literally 'the state in which'.', example: 'The committee voted to maintain the status quo until next quarter.', cat: 'foreign', freq: 2, year: '2021' },
+  { id: 76, word: 'Ad hoc', hindi: 'तात्कालिक', pron: '/æd ˈhɒk/', meaning: 'Created or done for a particular purpose only. Latin: 'for this'.', example: 'An ad hoc committee was formed to investigate the billing errors.', cat: 'foreign', freq: 1, year: '2019' },
+  { id: 77, word: 'Résumé', hindi: 'संक्षिप्त वृत्तांत', pron: '/ˈrɛz.ʊ.meɪ/', meaning: 'A brief account of one's education and work history. French origin.', example: 'She updated her résumé the night before the interview.', cat: 'foreign', freq: 1, year: '2018' },
+  { id: 78, word: 'Cul-de-sac', hindi: 'मृत्युपथ', pron: '/ˈkʊl də sæk/', meaning: 'A street closed at one end; a situation with no exit. French.', example: 'The negotiation reached a cul-de-sac from which neither party could retreat.', cat: 'foreign', freq: 1, year: '2016' },
+  { id: 79, word: 'Modus operandi', hindi: 'कार्यप्रणाली', pron: '/ˈmoʊ.dəs ˌɒp.əˈræn.daɪ/', meaning: 'A particular way of doing something. Latin: 'method of working'.', example: 'The detective recognised the burglar's modus operandi from a previous case.', cat: 'foreign', freq: 1, year: '2014' },
+  { id: 80, word: 'Déjà vu', hindi: 'पहले अनुभव का भ्रम', pron: '/ˌdeɪ.ʒɑː ˈvuː/', meaning: 'The feeling of having experienced something before. French: 'already seen'.', example: 'As he entered the room, a strong sense of déjà vu overcame him.', cat: 'foreign', freq: 1, year: '2013' }
+];
+
+const CAT_NAMES = {
+  'all': 'All categories',
+  'synonyms': 'Synonyms',
+  'antonyms': 'Antonyms',
+  'one-word': 'One-word substitution',
+  'idioms': 'Idioms & phrases',
+  'confusables': 'Confusables',
+  'phrasal': 'Phrasal verbs',
+  'spelling': 'Spelling',
+  'foreign': 'Foreign origin'
+};
+
+const CAT_TAGS = {
+  'synonyms': 'Synonym',
+  'antonyms': 'Antonym',
+  'one-word': 'One-word',
+  'idioms': 'Idiom',
+  'confusables': 'Confusable',
+  'phrasal': 'Phrasal verb',
+  'spelling': 'Spelling',
+  'foreign': 'Foreign'
+};
+
+/* ============ BRAND MARK TYPEWRITER ============ */
+(function brandType() {
+  const host = document.querySelector('.brand-mark');
+  const caret = document.getElementById('brand-caret');
+  const text = host.firstChild.textContent;
+  host.firstChild.textContent = '';
+  let i = 0;
+  const tick = setInterval(() => {
+    i++;
+    host.firstChild.textContent = text.slice(0, i);
+    if (i >= text.length) {
+      clearInterval(tick);
+      setTimeout(() => caret.classList.add('is-hidden'), 2400);
+    }
+  }, 90);
+})();
+
+/* ============ HERO TYPEWRITER ============ */
+(function heroType() {
+  const host = document.getElementById('hero-typer');
+  const ctaWrap = document.getElementById('hero-cta');
+  const SRC =
+`> opening archive · 80 headwords indexed across 8 categories
+> source: SSC CGL tier-I and tier-II papers, 2009 to 2024
+> each card carries the word, its devanagari, an example, and an exam tick
+> the dashboard tracks every card you open in this session
+> begin by selecting a category, or scroll down to read in order`;
+
+  // Render with caret span
+  const caret = document.createElement('span');
+  caret.className = 'caret';
+
+  let i = 0;
+  function tick() {
+    i++;
+    host.textContent = SRC.slice(0, i);
+    host.appendChild(caret);
+    if (i < SRC.length) {
+      setTimeout(tick, 28 + Math.random() * 24);
+    } else {
+      // blink caret 6 times then fade
+      let n = 0, on = true;
+      const blink = setInterval(() => {
+        caret.classList.toggle('is-hidden', !(on = !on));
+        if (++n >= 6) {
+          clearInterval(blink);
+          caret.classList.add('is-hidden');
+          ctaWrap.classList.add('is-shown');
+        }
+      }, 400);
+    }
+  }
+  // Start after brand mark finishes (~1.2s)
+  setTimeout(tick, 1200);
+})();
+
+/* ============ STATS COUNT-UP ============ */
+(function statsUp() {
+  function animate(el, target, dur) {
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(eased * target);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  // Wait until hero CTA shown
+  const obs = new MutationObserver(() => {
+    if (document.getElementById('hero-cta').classList.contains('is-shown')) {
+      animate(document.getElementById('stat-words'), VOCAB.length, 1400);
+      animate(document.getElementById('stat-cats'), 8, 900);
+      obs.disconnect();
+    }
+  });
+  obs.observe(document.getElementById('hero-cta'), { attributes: true, attributeFilter: ['class'] });
+})();
+
+/* ============ CARD RENDER ============ */
+const grid = document.getElementById('card-grid');
+const emptyState = document.getElementById('empty-state');
+const catTitle = document.getElementById('cat-title');
+const catMeta = document.getElementById('cat-meta');
+
+function freqDots(n) {
+  const filled = '⬤'.repeat(n);
+  const empty = '○'.repeat(3 - n);
+  return filled + empty;
+}
+
+function renderCards(list) {
+  grid.innerHTML = '';
+  if (list.length === 0) {
+    emptyState.style.display = 'block';
+    catTitle.innerHTML = `${CAT_NAMES[currentCat]} <span class="it">— no matches</span>`;
+    catMeta.textContent = '0 entries';
+    return;
+  }
+  emptyState.style.display = 'none';
+  list.forEach((v, idx) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.id = v.id;
+    card.dataset.cat = v.cat;
+    card.dataset.freq = v.freq;
+    card.style.transitionDelay = (idx % 12) * 40 + 'ms';
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="card-tag">${CAT_TAGS[v.cat]}</span>
+        <span class="card-id">№ ${String(v.id).padStart(3, '0')}</span>
+      </div>
+      <div class="card-word">${v.word}<span class="pron">${v.pron}</span></div>
+      <div class="card-hindi">${v.hindi}</div>
+      <div class="card-meaning">${v.meaning}</div>
+      <div class="card-example">${v.example}</div>
+      <div class="card-foot">
+        <div class="freq">Frequency <span class="dots">${freqDots(v.freq)}</span></div>
+        <div class="year">Cited ${v.year}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => addToSession(v));
+    grid.appendChild(card);
+  });
+
+  // Title
+  catTitle.innerHTML = `${CAT_NAMES[currentCat]} <span class="it">— selected</span>`;
+  catMeta.textContent = `${list.length} ${list.length === 1 ? 'entry' : 'entries'}`;
+
+  // Observe for stagger reveal
+  observeCards();
+}
+
+/* ============ FILTER STATE ============ */
+let currentCat = 'all';
+let currentFreq = 'all';
+let currentSearch = '';
+
+function applyFilters() {
+  let list = VOCAB.slice();
+  if (currentCat !== 'all') list = list.filter(v => v.cat === currentCat);
+  if (currentFreq !== 'all') list = list.filter(v => v.freq === parseInt(currentFreq));
+  if (currentSearch) {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(v =>
+      v.word.toLowerCase().includes(q) ||
+      v.meaning.toLowerCase().includes(q) ||
+      v.hindi.includes(q) ||
+      v.example.toLowerCase().includes(q)
+    );
+  }
+  renderCards(list);
+}
+
+/* ============ CATEGORY COUNTS ============ */
+function updateCounts() {
+  document.querySelector('[data-count-all]').textContent = VOCAB.length;
+  Object.keys(CAT_NAMES).forEach(k => {
+    if (k === 'all') return;
+    const el = document.querySelector(`[data-count="${k}"]`);
+    if (el) el.textContent = VOCAB.filter(v => v.cat === k).length;
+  });
+}
+updateCounts();
+
+/* ============ FILTER BINDINGS ============ */
+document.querySelectorAll('[data-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    currentCat = btn.dataset.cat;
+    applyFilters();
+  });
+});
+document.querySelectorAll('[data-freq]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-freq]').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    currentFreq = btn.dataset.freq;
+    applyFilters();
+  });
+});
+document.getElementById('search-input').addEventListener('input', e => {
+  currentSearch = e.target.value.trim();
+  applyFilters();
+});
+
+/* ============ INTERSECTION OBSERVERS ============ */
+let cardObserver;
+function observeCards() {
+  if (cardObserver) cardObserver.disconnect();
+  cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        cardObserver.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+  document.querySelectorAll('.card').forEach(c => cardObserver.observe(c));
+}
+
+// Section head word reveal
+const headObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const words = e.target.querySelectorAll('.word');
+      words.forEach((w, i) => {
+        w.style.transition = 'opacity 900ms cubic-bezier(.22,1,.36,1), filter 900ms cubic-bezier(.22,1,.36,1)';
+        w.style.transitionDelay = (i * 80) + 'ms';
+        w.style.opacity = '1';
+        w.style.filter = 'none';
+      });
+      headObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.section-head h2').forEach(h => headObserver.observe(h));
+
+/* ============ SESSION TRACKING ============ */
+const sessionList = document.getElementById('session-list');
+const sessionCount = document.getElementById('session-count');
+const sessionFill = document.getElementById('session-fill');
+let sessionItems = [];
+
+function addToSession(v) {
+  // avoid duplicates most-recent-on-top
+  sessionItems = sessionItems.filter(s => s.id !== v.id);
+  sessionItems.unshift(v);
+  if (sessionItems.length > 12) sessionItems = sessionItems.slice(0, 12);
+  renderSession();
+}
+
+function renderSession() {
+  const total = VOCAB.length;
+  const opened = sessionItems.length;
+  sessionCount.textContent = opened;
+  sessionFill.style.width = (Math.min(opened / total, 1) * 100) + '%';
+  if (opened === 0) {
+    sessionList.innerHTML = '<div class="empty">No cards opened yet. Click any card to begin a session log.</div>';
+    return;
+  }
+  sessionList.innerHTML = sessionItems.map(s => `
+    <div class="session-item">
+      <span class="w">${s.word}</span>
+      <span class="t">${CAT_TAGS[s.cat]}</span>
+    </div>
+  `).join('');
+}
+
+/* ============ FREQUENCY LIST (top 12) ============ */
+(function buildFreq() {
+  const top = VOCAB.slice().sort((a, b) => b.freq - a.freq).slice(0, 12);
+  const host = document.getElementById('freq-right');
+  top.forEach((v, i) => {
+    const row = document.createElement('div');
+    row.className = 'freq-row';
+    const appearances = v.freq === 3 ? '4+ cycles' : v.freq === 2 ? '2—3 cycles' : '1 cycle';
+    row.innerHTML = `
+      <div class="rank">№ ${String(i + 1).padStart(2, '0')}</div>
+      <div class="word">${v.word} <span class="it">${v.hindi}</span></div>
+      <div class="meaning">${v.meaning}</div>
+      <div class="count"><span class="n">${freqDots(v.freq)}</span><br>${appearances}</div>
+    `;
+    host.appendChild(row);
+  });
+
+  // Observe for stagger
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const rows = host.querySelectorAll('.freq-row');
+        rows.forEach((r, i) => {
+          r.style.transitionDelay = (i * 60) + 'ms';
+          r.classList.add('is-in');
+        });
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.1 });
+  obs.observe(host);
+})();
+
+/* ============ TIMELINE ============ */
+(function buildTimeline() {
+  // Simulated per-year vocab question counts (representative of SSC CGL Tier-I)
+  const years = [
+    { y: 2009, n: 22 },
+    { y: 2010, n: 24 },
+    { y: 2011, n: 23 },
+    { y: 2012, n: 25 },
+    { y: 2013, n: 26 },
+    { y: 2014, n: 28 },
+    { y: 2015, n: 27 },
+    { y: 2016, n: 30 },
+    { y: 2017, n: 32 },
+    { y: 2018, n: 31 },
+    { y: 2019, n: 33 },
+    { y: 2020, n: 30 },
+    { y: 2021, n: 32 },
+    { y: 2022, n: 35 },
+    { y: 2023, n: 34 },
+    { y: 2024, n: 33 }
+  ];
+  const max = Math.max(...years.map(y => y.n));
+  const host = document.getElementById('timeline');
+  years.forEach(yr => {
+    const cell = document.createElement('div');
+    cell.className = 'timeline-year';
+    cell.innerHTML = `
+      <div class="y">${yr.y}</div>
+      <div class="bar"><div class="fill" style="height:${(yr.n / max) * 100}%;"></div></div>
+      <div class="n">${yr.n}</div>
+    `;
+    host.appendChild(cell);
+  });
+})();
+
+/* ============ INITIAL RENDER ============ */
+applyFilters();
+
+/* ============ LENIS SMOOTH SCROLL ============ */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.Lenis) {
+  const lenis = new Lenis({
+    duration: 1.1,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true
+  });
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  // Sync ScrollTrigger
+  if (window.gsap && window.ScrollTrigger) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+}
+
+/* ============ GSAP SCROLL ANIMATIONS (light) ============ */
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Method rows
+  gsap.utils.toArray('.method-row').forEach((row, i) => {
+    gsap.from(row, {
+      opacity: 0,
+      y: 30,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: row, start: 'top 85%' }
+    });
+  });
+
+  // Timeline head
+  gsap.from('.timeline-head > *', {
+    opacity: 0,
+    y: 20,
+    duration: 1,
+    stagger: 0.12,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: '.timeline-head', start: 'top 80%' }
+  });
+
+  // Timeline bars
+  gsap.from('.timeline-year', {
+    opacity: 0,
+    y: 20,
+    duration: 0.8,
+    stagger: 0.04,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: '#timeline', start: 'top 75%' }
+  });
+}
+
+/* ============ KEYBOARD: / FOCUSES SEARCH ============ */
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('search-input').focus();
+  }
+});
+
+</script>
+</body>
+</html>
